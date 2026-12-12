@@ -191,6 +191,15 @@
                                     <action id="401-5C-998" selector="piButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
+                            <button id="D01-2A-9C1" hidden="YES" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="17" />
+                                <color key="tintColor" systemColor="systemBlueColor" />
+                                <state key="normal" title="Скопировать π" />
+                                <connections>
+                                    <action id="9D1-6D-CD1" selector="copyPiResult" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor" />
                         <viewLayoutGuide id="F07-4C-1DF" key="safeArea" />
@@ -274,12 +283,17 @@
                             <constraint id="B30-AF-7B6" firstItem="85B-42-E17" firstAttribute="top" secondItem="F07-4C-1DF" secondAttribute="top" constant="20" />
                             <constraint id="2DB-8B-120" firstItem="85B-42-E17" firstAttribute="width" constant="54" />
                             <constraint id="A7E-27-37E" firstItem="85B-42-E17" firstAttribute="height" constant="44" />
+                            <constraint id="59C-BD-C20" firstItem="D01-2A-9C1" firstAttribute="leading" secondItem="85B-42-E17" secondAttribute="trailing" constant="8" />
+                            <constraint id="FB0-FE-A35" firstItem="D01-2A-9C1" firstAttribute="centerY" secondItem="85B-42-E17" secondAttribute="centerY" />
+                            <constraint id="014-5C-8E5" firstItem="D01-2A-9C1" firstAttribute="width" constant="132" />
+                            <constraint id="680-5A-192" firstItem="D01-2A-9C1" firstAttribute="height" constant="44" />
                         </constraints>
                     </view>
                     <navigationItem id="52D-9F-60F" key="navigationItem" title="Калькулятор" />
                     <connections>
                         <outlet id="49C-52-90A" property="label" destination="DFB-B8-89C" />
                         <outlet id="5B0-E5-C90" property="historyButton" destination="D81-98-EFA" />
+                        <outlet id="D2B-84-A35" property="copyPiButton" destination="D01-2A-9C1" />
                     </connections>
                 </viewController>
                 <placeholder id="B63-F0-720" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />

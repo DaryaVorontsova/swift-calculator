@@ -44,6 +44,7 @@ class ViewController: UIViewController, LongPressViewProtocol {
     @IBOutlet weak var label: UILabel!
 
     @IBOutlet weak var historyButton: UIButton!
+    @IBOutlet private weak var copyPiButton: UIButton!
 
     var calculationHistory: [CalculationHistoryItem] = []
 
@@ -189,9 +190,13 @@ class ViewController: UIViewController, LongPressViewProtocol {
         setDisplay("0")
     }
 
-    private func setDisplay(_ text: String?, result: Double? = nil) {
+    private func setDisplay(_ text: String?, result: Double? = nil, canCopyPi: Bool = false) {
         label.text = text
         displayedResult = result
+        copyPiButton.isHidden = !canCopyPi
+        if canCopyPi {
+            copyPiButton.setTitle("Скопировать π", for: .normal)
+        }
     }
 
     private func displayedNumber() -> Double? {
@@ -212,6 +217,7 @@ class ViewController: UIViewController, LongPressViewProtocol {
             return
         }
 
+        copyPiButton.isHidden = true
         let calculator = PiCalculator()
         piCalculator = calculator
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
@@ -219,10 +225,17 @@ class ViewController: UIViewController, LongPressViewProtocol {
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.piCalculator === calculator, let result else { return }
                 self.piCalculator = nil
-                self.setDisplay(result)
+                self.setDisplay(result, canCopyPi: true)
                 self.startsNewNumber = true
             }
         }
+    }
+
+    @IBAction private func copyPiResult() {
+        guard !copyPiButton.isHidden, let result = label.text else { return }
+        UIPasteboard.general.string = result
+        copyPiButton.setTitle("Скопировано", for: .normal)
+        UIAccessibility.post(notification: .announcement, argument: "Число π скопировано")
     }
 
     private func cancelPiCalculation() {
