@@ -37,10 +37,14 @@ enum CalculationHistoryItem {
 class ViewController: UIViewController {
     @IBOutlet weak var label: UILabel!
 
+    @IBOutlet weak var historyButton: UIButton!
+
     var calculationHistory: [CalculationHistoryItem] = []
 
     private var awaitingOperand = false
     private var startsNewNumber = false
+
+    private var lastResult: String?
 
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
@@ -53,6 +57,14 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         resetLabelText()
+        historyButton.setImage(UIImage(systemName: "clock"), for: .normal)
+        historyButton.setPreferredSymbolConfiguration(.init(scale: .large), forImageIn: .normal)
+        historyButton.accessibilityLabel = "Прошлые вычисления"
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
     }
 
     @IBAction func buttonPressed(_ sender: UIButton) {
@@ -114,9 +126,18 @@ class ViewController: UIViewController {
             let result = try calculate()
             guard result.isFinite else { throw CalculationError.resultOutOfRange }
             label.text = numberFormatter.string(from: NSNumber(value: result))
+            lastResult = label.text
         } catch {
             label.text = "Ошибка"
         }
+    }
+
+    @IBAction func showCalculationsList(_ sender: Any) {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        guard let history = storyboard.instantiateViewController(withIdentifier: "CalculationsListViewController") as? CalculationsListViewController
+        else { return }
+        history.result = lastResult ?? "NoData"
+        navigationController?.pushViewController(history, animated: true)
     }
 
     func calculate() throws -> Double {

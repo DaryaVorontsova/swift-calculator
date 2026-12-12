@@ -11,6 +11,7 @@
 		34A5DBE5E939D976DF419673 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5482DB439364CDA1BE104045 /* Assets.xcassets */; };
 		7BD3592B87439114619B1466 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F1AE9DC79781D5B0716A7E5 /* AppDelegate.swift */; };
 		84D60526A2FAA53C6D0C8417 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DA384B9592E3CD103C5B1A7D /* LaunchScreen.storyboard */; };
+		AAAA8720298C5CC01FE1422A /* CalculationsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */; };
 		B7E53BCF6434E29E1F692372 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DA53F01434180FB475D62763 /* Main.storyboard */; };
 		E1EDD869D0F267FD33B51759 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D989ADF2224036D3049BB5FD /* ViewController.swift */; };
 /* End PBXBuildFile section */
@@ -18,6 +19,7 @@
 /* Begin PBXFileReference section */
 		2C00EE68FB1771959C906D38 /* TBankCalculator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TBankCalculator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F1AE9DC79781D5B0716A7E5 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculationsListViewController.swift; sourceTree = "<group>"; };
 		5482DB439364CDA1BE104045 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB5CEBF289A47C7CD2B11B16 /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		D989ADF2224036D3049BB5FD /* ViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -47,6 +49,7 @@
 				5482DB439364CDA1BE104045 /* Assets.xcassets */,
 				DA53F01434180FB475D62763 /* Main.storyboard */,
 				DA384B9592E3CD103C5B1A7D /* LaunchScreen.storyboard */,
+				DB48CC847DE62188210DF287 /* History */,
 			);
 			name = TBankCalculator;
 			path = TBankCalculator;
@@ -65,6 +68,15 @@
 			children = (
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		DB48CC847DE62188210DF287 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */,
+			);
+			name = History;
+			path = History;
 			sourceTree = "<group>";
 		};
 		E2CBF45F7885878E7E721775 = {
@@ -144,6 +156,7 @@
 				7BD3592B87439114619B1466 /* AppDelegate.swift in Sources */,
 				04D7D4A739DCAE71377BE8AF /* SceneDelegate.swift in Sources */,
 				E1EDD869D0F267FD33B51759 /* ViewController.swift in Sources */,
+				AAAA8720298C5CC01FE1422A /* CalculationsListViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

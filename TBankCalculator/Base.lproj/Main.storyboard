@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="D2D-4A-592">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="D70-D5-A79">
     <device id="retina5_9" orientation="portrait" appearance="light" />
     <dependencies>
         <deployment identifier="iOS" />
@@ -150,6 +150,16 @@
                                     <action id="449-07-E2C" selector="operationButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
+                            <button id="D81-98-EFA" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray4Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="systemBlueColor" />
+                                <state key="normal" image="clock" />
+                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large" />
+                                <connections>
+                                    <action id="A6D-21-CA8" selector="showCalculationsList:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
                             <button id="913-A4-CB9" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
                                 <color key="backgroundColor" systemColor="systemGray4Color" />
                                 <fontDescription key="fontDescription" type="system" pointSize="30" />
@@ -236,9 +246,13 @@
                             <constraint id="780-28-1B2" firstItem="0D3-1B-C61" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
                             <constraint id="4D1-64-169" firstItem="0D3-1B-C61" firstAttribute="leading" secondItem="EDC-D8-E70" secondAttribute="trailing" />
                             <constraint id="4AA-2B-482" firstItem="0D3-1B-C61" firstAttribute="bottom" secondItem="04E-FA-F08" secondAttribute="top" />
-                            <constraint id="712-46-FE9" firstItem="913-A4-CB9" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.75" />
+                            <constraint id="191-A9-9C6" firstItem="D81-98-EFA" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.375" />
+                            <constraint id="589-C5-516" firstItem="D81-98-EFA" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="AEA-56-6B7" firstItem="D81-98-EFA" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="6E8-EC-6A2" firstItem="D81-98-EFA" firstAttribute="bottom" secondItem="3BA-8D-02B" secondAttribute="top" />
+                            <constraint id="712-46-FE9" firstItem="913-A4-CB9" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.375" />
                             <constraint id="38D-69-E0B" firstItem="913-A4-CB9" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
-                            <constraint id="89B-B3-662" firstItem="913-A4-CB9" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="F19-B4-D44" firstItem="913-A4-CB9" firstAttribute="leading" secondItem="D81-98-EFA" secondAttribute="trailing" />
                             <constraint id="68C-2B-164" firstItem="913-A4-CB9" firstAttribute="bottom" secondItem="3BA-8D-02B" secondAttribute="top" />
                             <constraint id="E27-BD-A8A" firstItem="895-47-9BF" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
                             <constraint id="811-47-12C" firstItem="895-47-9BF" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
@@ -249,15 +263,55 @@
                             <constraint id="3EC-9D-38D" firstItem="895-47-9BF" firstAttribute="top" secondItem="DFB-B8-89C" secondAttribute="bottom" constant="20" />
                         </constraints>
                     </view>
+                    <navigationItem id="52D-9F-60F" key="navigationItem" title="Калькулятор" />
                     <connections>
                         <outlet id="49C-52-90A" property="label" destination="DFB-B8-89C" />
+                        <outlet id="5B0-E5-C90" property="historyButton" destination="D81-98-EFA" />
                     </connections>
                 </viewController>
                 <placeholder id="B63-F0-720" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />
             </objects>
         </scene>
+        <scene sceneID="ADF-3E-8F0">
+            <objects>
+                <viewController id="259-AA-8EF" sceneMemberID="viewController" storyboardIdentifier="CalculationsListViewController" customClass="CalculationsListViewController" customModule="TBankCalculator" customModuleProvider="target">
+                    <view id="96F-F0-215" key="view" contentMode="scaleToFill">
+                        <rect key="frame" x="0" y="0" width="375" height="812" />
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" />
+                        <subviews>
+                            <label id="064-7E-341" text="0" opaque="NO" userInteractionEnabled="NO" contentMode="left" translatesAutoresizingMaskIntoConstraints="NO" textAlignment="center">
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide id="48A-14-B90" key="safeArea" />
+                        <color key="backgroundColor" systemColor="systemGray5Color" />
+                        <constraints>
+                            <constraint id="547-94-737" firstItem="064-7E-341" firstAttribute="centerX" secondItem="96F-F0-215" secondAttribute="centerX" />
+                            <constraint id="C95-43-66E" firstItem="064-7E-341" firstAttribute="centerY" secondItem="96F-F0-215" secondAttribute="centerY" />
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet id="D09-4A-0A4" property="calculationLabel" destination="064-7E-341" />
+                    </connections>
+                    <navigationItem id="CE1-6F-4EF" key="navigationItem" title="Прошлые вычисления" />
+                </viewController>
+                <placeholder id="BD1-B9-865" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />
+            </objects>
+        </scene>
+        <scene sceneID="F15-34-E16">
+            <objects>
+                <navigationController id="D70-D5-A79" sceneMemberID="viewController">
+                    <navigationBar id="9B0-6C-CB3" key="navigationBar" contentMode="scaleToFill" />
+                    <connections>
+                        <segue id="617-F3-CAB" destination="D2D-4A-592" kind="relationship" relationship="rootViewController" />
+                    </connections>
+                </navigationController>
+                <placeholder id="78E-78-41A" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />
+            </objects>
+        </scene>
     </scenes>
     <resources>
+        <image name="clock" catalog="system" width="128" height="123" />
         <systemColor name="labelColor">
             <color red="0" green="0" blue="0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
         </systemColor>
