@@ -182,6 +182,15 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="60" />
                                 <color key="textColor" systemColor="labelColor" />
                             </label>
+                            <button id="85B-42-E17" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="25" />
+                                <color key="tintColor" systemColor="systemBlueColor" />
+                                <state key="normal" title="π" />
+                                <connections>
+                                    <action id="401-5C-998" selector="piButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor" />
                         <viewLayoutGuide id="F07-4C-1DF" key="safeArea" />
@@ -261,6 +270,10 @@
                             <constraint id="685-DB-640" firstItem="DFB-B8-89C" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" constant="20" />
                             <constraint id="26C-DD-D89" firstItem="DFB-B8-89C" firstAttribute="trailing" secondItem="F07-4C-1DF" secondAttribute="trailing" constant="-20" />
                             <constraint id="3EC-9D-38D" firstItem="895-47-9BF" firstAttribute="top" secondItem="DFB-B8-89C" secondAttribute="bottom" constant="20" />
+                            <constraint id="137-A9-D17" firstItem="85B-42-E17" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" constant="20" />
+                            <constraint id="B30-AF-7B6" firstItem="85B-42-E17" firstAttribute="top" secondItem="F07-4C-1DF" secondAttribute="top" constant="20" />
+                            <constraint id="2DB-8B-120" firstItem="85B-42-E17" firstAttribute="width" constant="54" />
+                            <constraint id="A7E-27-37E" firstItem="85B-42-E17" firstAttribute="height" constant="44" />
                         </constraints>
                     </view>
                     <navigationItem id="52D-9F-60F" key="navigationItem" title="Калькулятор" />

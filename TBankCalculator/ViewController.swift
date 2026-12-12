@@ -47,6 +47,8 @@ class ViewController: UIViewController {
     var calculations: [Calculation] = []
     private let calculationHistoryStorage = CalculationHistoryStorage()
 
+    private var piCalculator: PiCalculator?
+
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
         numberFormatter.usesGroupingSeparator = false
@@ -71,6 +73,7 @@ class ViewController: UIViewController {
 
     @IBAction func buttonPressed(_ sender: UIButton) {
         guard let buttonText = sender.currentTitle else { return }
+        cancelPiCalculation()
         if startsNewNumber {
             resetLabelText()
             startsNewNumber = false
@@ -88,6 +91,7 @@ class ViewController: UIViewController {
         guard let buttonText = sender.currentTitle,
               let buttonOperation = Operation(rawValue: buttonText)
         else { return }
+        cancelPiCalculation()
         if awaitingOperand, case .operation? = calculationHistory.last {
             calculationHistory[calculationHistory.count - 1] = .operation(buttonOperation)
             return
@@ -105,6 +109,7 @@ class ViewController: UIViewController {
     }
 
     @IBAction func clearButtonPressed() {
+        cancelPiCalculation()
         calculationHistory.removeAll()
         resetLabelText()
         awaitingOperand = false
@@ -112,6 +117,7 @@ class ViewController: UIViewController {
     }
 
     @IBAction func calculateButtonPressed() {
+        cancelPiCalculation()
         defer {
             calculationHistory.removeAll()
             awaitingOperand = false
@@ -161,5 +167,35 @@ class ViewController: UIViewController {
 
     func resetLabelText() {
         label.text = "0"
+    }
+
+    @IBAction func piButtonPressed(_ sender: UIButton) {
+        cancelPiCalculation()
+        guard let text = label.text,
+              text.allSatisfy({ $0.isASCII && $0.isNumber }),
+              let precision = Int(text),
+              precision <= 10_000
+        else {
+            label.text = "Ошибка"
+            startsNewNumber = true
+            return
+        }
+
+        let calculator = PiCalculator()
+        piCalculator = calculator
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let result = calculator.calculate(decimalPlaces: precision)
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.piCalculator === calculator, let result else { return }
+                self.piCalculator = nil
+                self.label.text = result
+                self.startsNewNumber = true
+            }
+        }
+    }
+
+    private func cancelPiCalculation() {
+        piCalculator?.cancel()
+        piCalculator = nil
     }
 }

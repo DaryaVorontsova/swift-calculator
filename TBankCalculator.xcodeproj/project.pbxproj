@@ -17,6 +17,7 @@
 		AAAA8720298C5CC01FE1422A /* CalculationsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */; };
 		B7E53BCF6434E29E1F692372 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DA53F01434180FB475D62763 /* Main.storyboard */; };
 		E1EDD869D0F267FD33B51759 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D989ADF2224036D3049BB5FD /* ViewController.swift */; };
+		EDF769CA00D7ABA18CC21F67 /* PiCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F8B3E43B23BD6304EB73EF /* PiCalculator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +26,7 @@
 		3F1AE9DC79781D5B0716A7E5 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculationsListViewController.swift; sourceTree = "<group>"; };
 		5482DB439364CDA1BE104045 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		54F8B3E43B23BD6304EB73EF /* PiCalculator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PiCalculator.swift; sourceTree = "<group>"; };
 		9BEC9417F687E835925640CE /* HistoryTableViewCell.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = HistoryTableViewCell.xib; sourceTree = "<group>"; };
 		AB5CEBF289A47C7CD2B11B16 /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		D989ADF2224036D3049BB5FD /* ViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -57,6 +59,7 @@
 				DA384B9592E3CD103C5B1A7D /* LaunchScreen.storyboard */,
 				DB48CC847DE62188210DF287 /* History */,
 				2A90D0BE55331AD55E676E28 /* Storage */,
+				54F8B3E43B23BD6304EB73EF /* PiCalculator.swift */,
 			);
 			name = TBankCalculator;
 			path = TBankCalculator;
@@ -178,6 +181,7 @@
 				AAAA8720298C5CC01FE1422A /* CalculationsListViewController.swift in Sources */,
 				A41002CEA282CD98540B1085 /* HistoryTableViewCell.swift in Sources */,
 				75D122443DE89EB068E44A1A /* Storage.swift in Sources */,
+				EDF769CA00D7ABA18CC21F67 /* PiCalculator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
