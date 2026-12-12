@@ -34,7 +34,13 @@ enum CalculationHistoryItem {
     case operation(Operation)
 }
 
-class ViewController: UIViewController {
+protocol LongPressViewProtocol {
+    var shared: UIView { get }
+    func startAnimation()
+    func stopAnimation()
+}
+
+class ViewController: UIViewController, LongPressViewProtocol {
     @IBOutlet weak var label: UILabel!
 
     @IBOutlet weak var historyButton: UIButton!
@@ -48,6 +54,11 @@ class ViewController: UIViewController {
     private let calculationHistoryStorage = CalculationHistoryStorage()
 
     private var piCalculator: PiCalculator?
+
+    private let alertView = AlertView()
+
+    let shared = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+    private var pressAnimator: UIViewPropertyAnimator?
 
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
@@ -64,11 +75,18 @@ class ViewController: UIViewController {
         historyButton.setPreferredSymbolConfiguration(.init(scale: .large), forImageIn: .normal)
         historyButton.accessibilityLabel = "Прошлые вычисления"
         calculations = calculationHistoryStorage.loadHistory()
+        alertView.alertText = "Вы нашли пасхалку!"
+        alertView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(closeAlert)))
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        (UIApplication.shared.delegate as? LongPressGestureAdder)?.addGestureRecognizer()
     }
 
     @IBAction func buttonPressed(_ sender: UIButton) {
@@ -85,6 +103,10 @@ class ViewController: UIViewController {
         } else {
             label.text?.append(buttonText)
         }
+        if label.text == "3,141592" {
+            animateAlert()
+        }
+        sender.animateTap()
     }
 
     @IBAction func operationButtonPressed(_ sender: UIButton) {
@@ -139,6 +161,7 @@ class ViewController: UIViewController {
             calculationHistoryStorage.setHistory(calculation: calculations)
         } catch {
             label.text = "Ошибка"
+            label.shake()
         }
     }
 
@@ -197,5 +220,92 @@ class ViewController: UIViewController {
     private func cancelPiCalculation() {
         piCalculator?.cancel()
         piCalculator = nil
+    }
+
+    private func animateAlert() {
+        guard alertView.superview == nil else { return }
+        alertView.frame.size = CGSize(width: view.bounds.width - 40, height: 100)
+        alertView.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
+        alertView.alpha = 0
+        view.addSubview(alertView)
+
+        UIView.animateKeyframes(withDuration: 2, delay: 0.5) {
+            UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.5) {
+                self.alertView.alpha = 1
+            }
+            UIView.addKeyframe(withRelativeStartTime: 0.5, relativeDuration: 0.5) {
+                self.alertView.center = CGPoint(x: self.label.center.x, y: self.label.center.y - self.alertView.bounds.height)
+            }
+        }
+    }
+
+    @objc private func closeAlert() {
+        alertView.removeFromSuperview()
+    }
+
+    @objc func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
+        switch recognizer.state {
+        case .began:
+            startAnimation()
+        case .ended, .cancelled, .failed:
+            stopAnimation()
+        default:
+            break
+        }
+    }
+
+    func startAnimation() {
+        guard shared.superview == nil else { return }
+        shared.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
+        shared.layer.cornerRadius = shared.bounds.width / 2
+        shared.backgroundColor = .systemBlue
+        shared.isUserInteractionEnabled = false
+        shared.alpha = 0.7
+        shared.transform = CGAffineTransform(scaleX: 0.25, y: 0.25)
+        view.addSubview(shared)
+
+        let animator = UIViewPropertyAnimator(duration: 1.5, curve: .easeOut) {
+            self.shared.alpha = 0.2
+            self.shared.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)
+        }
+        pressAnimator = animator
+        animator.startAnimation()
+    }
+
+    func stopAnimation() {
+        if let pressAnimator, pressAnimator.state == .active {
+            pressAnimator.stopAnimation(true)
+        }
+        pressAnimator = nil
+        shared.removeFromSuperview()
+    }
+}
+
+extension UILabel {
+    func shake() {
+        let animation = CABasicAnimation(keyPath: "position")
+        animation.duration = 0.05
+        animation.repeatCount = 5
+        animation.autoreverses = true
+        animation.fromValue = NSValue(cgPoint: CGPoint(x: center.x - 5, y: center.y))
+        animation.toValue = NSValue(cgPoint: CGPoint(x: center.x + 5, y: center.y))
+        layer.add(animation, forKey: "position")
+    }
+}
+
+extension UIButton {
+    func animateTap() {
+        let scaleAnimation = CAKeyframeAnimation(keyPath: "transform.scale")
+        scaleAnimation.values = [1, 0.9, 1]
+        scaleAnimation.keyTimes = [0, 0.2, 1]
+
+        let opacityAnimation = CAKeyframeAnimation(keyPath: "opacity")
+        opacityAnimation.values = [0.4, 0.8, 1]
+        opacityAnimation.keyTimes = [0, 0.2, 1]
+
+        let animationGroup = CAAnimationGroup()
+        animationGroup.duration = 1.5
+        animationGroup.animations = [scaleAnimation, opacityAnimation]
+        layer.add(animationGroup, forKey: "groupAnimation")
     }
 }

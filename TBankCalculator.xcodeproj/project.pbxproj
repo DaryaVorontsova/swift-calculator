@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		04D7D4A739DCAE71377BE8AF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5CEBF289A47C7CD2B11B16 /* SceneDelegate.swift */; };
 		34A5DBE5E939D976DF419673 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5482DB439364CDA1BE104045 /* Assets.xcassets */; };
+		351434BB90B9B800E11E782B /* AlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2FCC405301D9C7CD8EA186 /* AlertView.swift */; };
 		75D122443DE89EB068E44A1A /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BCA732B6761C2F6E29873E /* Storage.swift */; };
 		7BD3592B87439114619B1466 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F1AE9DC79781D5B0716A7E5 /* AppDelegate.swift */; };
 		84D60526A2FAA53C6D0C8417 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DA384B9592E3CD103C5B1A7D /* LaunchScreen.storyboard */; };
@@ -25,6 +26,7 @@
 		36C66693BB88A0A0C5F490C5 /* HistoryTableViewCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryTableViewCell.swift; sourceTree = "<group>"; };
 		3F1AE9DC79781D5B0716A7E5 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		484E3A514FF076F56CDE83EC /* CalculationsListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculationsListViewController.swift; sourceTree = "<group>"; };
+		4B2FCC405301D9C7CD8EA186 /* AlertView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AlertView.swift; sourceTree = "<group>"; };
 		5482DB439364CDA1BE104045 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		54F8B3E43B23BD6304EB73EF /* PiCalculator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PiCalculator.swift; sourceTree = "<group>"; };
 		9BEC9417F687E835925640CE /* HistoryTableViewCell.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = HistoryTableViewCell.xib; sourceTree = "<group>"; };
@@ -60,6 +62,7 @@
 				DB48CC847DE62188210DF287 /* History */,
 				2A90D0BE55331AD55E676E28 /* Storage */,
 				54F8B3E43B23BD6304EB73EF /* PiCalculator.swift */,
+				4B2FCC405301D9C7CD8EA186 /* AlertView.swift */,
 			);
 			name = TBankCalculator;
 			path = TBankCalculator;
@@ -182,6 +185,7 @@
 				A41002CEA282CD98540B1085 /* HistoryTableViewCell.swift in Sources */,
 				75D122443DE89EB068E44A1A /* Storage.swift in Sources */,
 				EDF769CA00D7ABA18CC21F67 /* PiCalculator.swift in Sources */,
+				351434BB90B9B800E11E782B /* AlertView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
