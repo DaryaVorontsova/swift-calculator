@@ -14,10 +14,233 @@
                     <view id="A91-43-5DA" key="view" contentMode="scaleToFill">
                         <rect key="frame" x="0" y="0" width="375" height="812" />
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" />
-                        <subviews />
-                        <color key="backgroundColor" systemColor="systemPurpleColor" />
+                        <subviews>
+                            <button id="F36-A4-E58" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="," />
+                                <connections>
+                                    <action id="9F6-71-83B" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="F91-94-E73" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="0" />
+                                <connections>
+                                    <action id="637-EA-F23" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="E93-CB-41D" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemBlueColor" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <state key="normal" title="=" />
+                                <connections>
+                                    <action id="317-D5-A27" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="769-2C-3AD" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="1" />
+                                <connections>
+                                    <action id="982-B5-466" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="3FC-4C-CFE" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="2" />
+                                <connections>
+                                    <action id="BE9-F7-924" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="8B5-B9-DB0" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="3" />
+                                <connections>
+                                    <action id="0C1-FB-6D6" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="383-EF-369" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemBlueColor" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <state key="normal" title="+" />
+                                <connections>
+                                    <action id="E69-B9-1DF" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="04E-FA-F08" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="4" />
+                                <connections>
+                                    <action id="3D5-BC-5F0" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="222-B0-BD5" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="5" />
+                                <connections>
+                                    <action id="F79-C7-CB3" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="447-78-D82" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="6" />
+                                <connections>
+                                    <action id="419-C6-94A" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="129-FA-771" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemBlueColor" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <state key="normal" title="-" />
+                                <connections>
+                                    <action id="962-E4-AEE" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="3BA-8D-02B" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="7" />
+                                <connections>
+                                    <action id="416-20-D1B" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="C19-5D-2D8" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="8" />
+                                <connections>
+                                    <action id="24E-8D-0B9" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="EDC-D8-E70" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="labelColor" />
+                                <state key="normal" title="9" />
+                                <connections>
+                                    <action id="940-10-AB3" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="0D3-1B-C61" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemBlueColor" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <state key="normal" title="x" />
+                                <connections>
+                                    <action id="449-07-E2C" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="913-A4-CB9" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemGray4Color" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" systemColor="systemBlueColor" />
+                                <state key="normal" title="C" />
+                                <connections>
+                                    <action id="674-0A-521" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                            <button id="895-47-9BF" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
+                                <color key="backgroundColor" systemColor="systemBlueColor" />
+                                <fontDescription key="fontDescription" type="system" pointSize="30" />
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <state key="normal" title="/" />
+                                <connections>
+                                    <action id="239-C5-D1C" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor" />
                         <viewLayoutGuide id="F07-4C-1DF" key="safeArea" />
-                        <constraints />
+                        <constraints>
+                            <constraint id="EB7-98-AF4" firstItem="F36-A4-E58" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="037-34-176" firstItem="F36-A4-E58" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="094-59-963" firstItem="F36-A4-E58" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="FB1-C7-055" firstItem="F36-A4-E58" firstAttribute="bottom" secondItem="F07-4C-1DF" secondAttribute="bottom" />
+                            <constraint id="5E3-87-E46" firstItem="F91-94-E73" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.5" />
+                            <constraint id="E8E-C2-50A" firstItem="F91-94-E73" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="D21-F9-F46" firstItem="F91-94-E73" firstAttribute="leading" secondItem="F36-A4-E58" secondAttribute="trailing" />
+                            <constraint id="938-7F-3F9" firstItem="F91-94-E73" firstAttribute="bottom" secondItem="F07-4C-1DF" secondAttribute="bottom" />
+                            <constraint id="EE6-8A-FCB" firstItem="E93-CB-41D" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="EA6-C4-CE7" firstItem="E93-CB-41D" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="C5F-4A-4A3" firstItem="E93-CB-41D" firstAttribute="leading" secondItem="F91-94-E73" secondAttribute="trailing" />
+                            <constraint id="655-06-25C" firstItem="E93-CB-41D" firstAttribute="bottom" secondItem="F07-4C-1DF" secondAttribute="bottom" />
+                            <constraint id="639-45-8B4" firstItem="769-2C-3AD" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="8A5-A9-A03" firstItem="769-2C-3AD" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="BC3-80-FE9" firstItem="769-2C-3AD" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="8F8-B2-F10" firstItem="769-2C-3AD" firstAttribute="bottom" secondItem="F36-A4-E58" secondAttribute="top" />
+                            <constraint id="078-5C-8B2" firstItem="3FC-4C-CFE" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="1F9-D6-0A4" firstItem="3FC-4C-CFE" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="DAA-A3-798" firstItem="3FC-4C-CFE" firstAttribute="leading" secondItem="769-2C-3AD" secondAttribute="trailing" />
+                            <constraint id="598-BD-9DA" firstItem="3FC-4C-CFE" firstAttribute="bottom" secondItem="F36-A4-E58" secondAttribute="top" />
+                            <constraint id="9E2-9E-6DA" firstItem="8B5-B9-DB0" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="0EC-96-8E2" firstItem="8B5-B9-DB0" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="EF6-6A-44D" firstItem="8B5-B9-DB0" firstAttribute="leading" secondItem="3FC-4C-CFE" secondAttribute="trailing" />
+                            <constraint id="257-9E-96C" firstItem="8B5-B9-DB0" firstAttribute="bottom" secondItem="F36-A4-E58" secondAttribute="top" />
+                            <constraint id="8BF-27-5C9" firstItem="383-EF-369" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="8D6-7B-8D3" firstItem="383-EF-369" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="523-6A-0FE" firstItem="383-EF-369" firstAttribute="leading" secondItem="8B5-B9-DB0" secondAttribute="trailing" />
+                            <constraint id="329-50-F97" firstItem="383-EF-369" firstAttribute="bottom" secondItem="F36-A4-E58" secondAttribute="top" />
+                            <constraint id="218-1C-B6E" firstItem="04E-FA-F08" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="7C7-19-1CC" firstItem="04E-FA-F08" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="F8C-9E-082" firstItem="04E-FA-F08" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="CE0-7A-E5B" firstItem="04E-FA-F08" firstAttribute="bottom" secondItem="769-2C-3AD" secondAttribute="top" />
+                            <constraint id="1E0-80-FBC" firstItem="222-B0-BD5" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="0B5-3A-2DD" firstItem="222-B0-BD5" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="741-52-2D6" firstItem="222-B0-BD5" firstAttribute="leading" secondItem="04E-FA-F08" secondAttribute="trailing" />
+                            <constraint id="BAA-72-6E9" firstItem="222-B0-BD5" firstAttribute="bottom" secondItem="769-2C-3AD" secondAttribute="top" />
+                            <constraint id="50E-AB-D96" firstItem="447-78-D82" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="113-10-17A" firstItem="447-78-D82" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="824-3E-43C" firstItem="447-78-D82" firstAttribute="leading" secondItem="222-B0-BD5" secondAttribute="trailing" />
+                            <constraint id="F9A-0C-75D" firstItem="447-78-D82" firstAttribute="bottom" secondItem="769-2C-3AD" secondAttribute="top" />
+                            <constraint id="C65-87-188" firstItem="129-FA-771" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="459-53-43A" firstItem="129-FA-771" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="B37-ED-FA3" firstItem="129-FA-771" firstAttribute="leading" secondItem="447-78-D82" secondAttribute="trailing" />
+                            <constraint id="55F-41-C79" firstItem="129-FA-771" firstAttribute="bottom" secondItem="769-2C-3AD" secondAttribute="top" />
+                            <constraint id="93A-44-260" firstItem="3BA-8D-02B" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="BC6-B4-8B7" firstItem="3BA-8D-02B" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="DAB-1C-BC4" firstItem="3BA-8D-02B" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="AB0-CE-6FD" firstItem="3BA-8D-02B" firstAttribute="bottom" secondItem="04E-FA-F08" secondAttribute="top" />
+                            <constraint id="249-DD-C52" firstItem="C19-5D-2D8" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="79F-98-D9F" firstItem="C19-5D-2D8" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="142-9D-B92" firstItem="C19-5D-2D8" firstAttribute="leading" secondItem="3BA-8D-02B" secondAttribute="trailing" />
+                            <constraint id="FF1-8E-469" firstItem="C19-5D-2D8" firstAttribute="bottom" secondItem="04E-FA-F08" secondAttribute="top" />
+                            <constraint id="C81-DF-B0E" firstItem="EDC-D8-E70" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="CED-93-D35" firstItem="EDC-D8-E70" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="CF3-96-443" firstItem="EDC-D8-E70" firstAttribute="leading" secondItem="C19-5D-2D8" secondAttribute="trailing" />
+                            <constraint id="8CC-77-9B5" firstItem="EDC-D8-E70" firstAttribute="bottom" secondItem="04E-FA-F08" secondAttribute="top" />
+                            <constraint id="B26-72-664" firstItem="0D3-1B-C61" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="780-28-1B2" firstItem="0D3-1B-C61" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="4D1-64-169" firstItem="0D3-1B-C61" firstAttribute="leading" secondItem="EDC-D8-E70" secondAttribute="trailing" />
+                            <constraint id="4AA-2B-482" firstItem="0D3-1B-C61" firstAttribute="bottom" secondItem="04E-FA-F08" secondAttribute="top" />
+                            <constraint id="712-46-FE9" firstItem="913-A4-CB9" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.75" />
+                            <constraint id="38D-69-E0B" firstItem="913-A4-CB9" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="89B-B3-662" firstItem="913-A4-CB9" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" />
+                            <constraint id="68C-2B-164" firstItem="913-A4-CB9" firstAttribute="bottom" secondItem="3BA-8D-02B" secondAttribute="top" />
+                            <constraint id="E27-BD-A8A" firstItem="895-47-9BF" firstAttribute="width" secondItem="F07-4C-1DF" secondAttribute="width" multiplier="0.25" />
+                            <constraint id="811-47-12C" firstItem="895-47-9BF" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
+                            <constraint id="378-F1-C7D" firstItem="895-47-9BF" firstAttribute="leading" secondItem="913-A4-CB9" secondAttribute="trailing" />
+                            <constraint id="0A9-BD-72E" firstItem="895-47-9BF" firstAttribute="bottom" secondItem="3BA-8D-02B" secondAttribute="top" />
+                        </constraints>
                     </view>
                 </viewController>
                 <placeholder id="B63-F0-720" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />
@@ -25,8 +248,20 @@
         </scene>
     </scenes>
     <resources>
-        <systemColor name="systemPurpleColor">
-            <color red="0.686" green="0.322" blue="0.871" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+        <systemColor name="labelColor">
+            <color red="0" green="0" blue="0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0" green="0.478" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+        </systemColor>
+        <systemColor name="systemGray4Color">
+            <color red="0.82" green="0.82" blue="0.84" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.898" green="0.898" blue="0.918" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
         </systemColor>
     </resources>
 </document>
