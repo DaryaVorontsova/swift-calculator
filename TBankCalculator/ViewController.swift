@@ -49,6 +49,7 @@ class ViewController: UIViewController, LongPressViewProtocol {
 
     private var awaitingOperand = false
     private var startsNewNumber = false
+    private var displayedResult: Double?
 
     var calculations: [Calculation] = []
     private let calculationHistoryStorage = CalculationHistoryStorage()
@@ -99,9 +100,9 @@ class ViewController: UIViewController, LongPressViewProtocol {
         awaitingOperand = false
         if buttonText == "," && label.text?.contains(",") == true { return }
         if label.text == "0" {
-            label.text = buttonText == "," ? "0," : buttonText
-        } else {
-            label.text?.append(buttonText)
+            setDisplay(buttonText == "," ? "0," : buttonText)
+        } else if let text = label.text {
+            setDisplay(text + buttonText)
         }
         if label.text == "3,141592" {
             animateAlert()
@@ -118,12 +119,9 @@ class ViewController: UIViewController, LongPressViewProtocol {
             calculationHistory[calculationHistory.count - 1] = .operation(buttonOperation)
             return
         }
-        guard let labelText = label.text,
-              let labelNumber = numberFormatter.number(from: labelText)?.doubleValue,
-              labelNumber.isFinite
-        else { return }
+        guard let number = displayedNumber(), number.isFinite else { return }
 
-        calculationHistory.append(.number(labelNumber))
+        calculationHistory.append(.number(number))
         calculationHistory.append(.operation(buttonOperation))
         resetLabelText()
         awaitingOperand = true
@@ -148,19 +146,18 @@ class ViewController: UIViewController, LongPressViewProtocol {
 
         do {
             guard !awaitingOperand,
-                  let labelText = label.text,
-                  let labelNumber = numberFormatter.number(from: labelText)?.doubleValue,
-                  labelNumber.isFinite
+                  let number = displayedNumber(),
+                  number.isFinite
             else { throw CalculationError.invalidInput }
-            calculationHistory.append(.number(labelNumber))
+            calculationHistory.append(.number(number))
             let result = try calculate()
             guard result.isFinite else { throw CalculationError.resultOutOfRange }
-            label.text = numberFormatter.string(from: NSNumber(value: result))
+            setDisplay(numberFormatter.string(from: NSNumber(value: result)), result: result)
             let newCalculation = Calculation(expression: calculationHistory, result: result)
             calculations.append(newCalculation)
             calculationHistoryStorage.setHistory(calculation: calculations)
         } catch {
-            label.text = "Ошибка"
+            setDisplay("Ошибка")
             label.shake()
         }
     }
@@ -189,7 +186,18 @@ class ViewController: UIViewController, LongPressViewProtocol {
     }
 
     func resetLabelText() {
-        label.text = "0"
+        setDisplay("0")
+    }
+
+    private func setDisplay(_ text: String?, result: Double? = nil) {
+        label.text = text
+        displayedResult = result
+    }
+
+    private func displayedNumber() -> Double? {
+        if let displayedResult { return displayedResult }
+        guard let text = label.text else { return nil }
+        return numberFormatter.number(from: text)?.doubleValue
     }
 
     @IBAction func piButtonPressed(_ sender: UIButton) {
@@ -199,7 +207,7 @@ class ViewController: UIViewController, LongPressViewProtocol {
               let precision = Int(text),
               precision <= 10_000
         else {
-            label.text = "Ошибка"
+            setDisplay("Ошибка")
             startsNewNumber = true
             return
         }
@@ -211,7 +219,7 @@ class ViewController: UIViewController, LongPressViewProtocol {
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.piCalculator === calculator, let result else { return }
                 self.piCalculator = nil
-                self.label.text = result
+                self.setDisplay(result)
                 self.startsNewNumber = true
             }
         }
