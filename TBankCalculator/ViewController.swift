@@ -44,7 +44,8 @@ class ViewController: UIViewController {
     private var awaitingOperand = false
     private var startsNewNumber = false
 
-    var calculations: [(expression: [CalculationHistoryItem], result: Double)] = []
+    var calculations: [Calculation] = []
+    private let calculationHistoryStorage = CalculationHistoryStorage()
 
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
@@ -60,6 +61,7 @@ class ViewController: UIViewController {
         historyButton.setImage(UIImage(systemName: "clock"), for: .normal)
         historyButton.setPreferredSymbolConfiguration(.init(scale: .large), forImageIn: .normal)
         historyButton.accessibilityLabel = "Прошлые вычисления"
+        calculations = calculationHistoryStorage.loadHistory()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -126,7 +128,9 @@ class ViewController: UIViewController {
             let result = try calculate()
             guard result.isFinite else { throw CalculationError.resultOutOfRange }
             label.text = numberFormatter.string(from: NSNumber(value: result))
-            calculations.append((expression: calculationHistory, result: result))
+            let newCalculation = Calculation(expression: calculationHistory, result: result)
+            calculations.append(newCalculation)
+            calculationHistoryStorage.setHistory(calculation: calculations)
         } catch {
             label.text = "Ошибка"
         }

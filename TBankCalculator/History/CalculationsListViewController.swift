@@ -3,7 +3,7 @@ import UIKit
 class CalculationsListViewController: UIViewController {
     @IBOutlet private weak var tableView: UITableView!
 
-    var calculations: [(expression: [CalculationHistoryItem], result: Double)] = []
+    var calculations: [Calculation] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
