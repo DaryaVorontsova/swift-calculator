@@ -2,6 +2,8 @@ import UIKit
 
 enum CalculationError: Error {
     case dividedByZero
+    case invalidInput
+    case resultOutOfRange
 }
 
 enum Operation: String {
@@ -37,6 +39,9 @@ class ViewController: UIViewController {
 
     var calculationHistory: [CalculationHistoryItem] = []
 
+    private var awaitingOperand = false
+    private var startsNewNumber = false
+
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
         numberFormatter.usesGroupingSeparator = false
@@ -52,9 +57,14 @@ class ViewController: UIViewController {
 
     @IBAction func buttonPressed(_ sender: UIButton) {
         guard let buttonText = sender.currentTitle else { return }
+        if startsNewNumber {
+            resetLabelText()
+            startsNewNumber = false
+        }
+        awaitingOperand = false
         if buttonText == "," && label.text?.contains(",") == true { return }
         if label.text == "0" {
-            label.text = buttonText
+            label.text = buttonText == "," ? "0," : buttonText
         } else {
             label.text?.append(buttonText)
         }
@@ -64,43 +74,59 @@ class ViewController: UIViewController {
         guard let buttonText = sender.currentTitle,
               let buttonOperation = Operation(rawValue: buttonText)
         else { return }
+        if awaitingOperand, case .operation? = calculationHistory.last {
+            calculationHistory[calculationHistory.count - 1] = .operation(buttonOperation)
+            return
+        }
         guard let labelText = label.text,
-              let labelNumber = numberFormatter.number(from: labelText)?.doubleValue
+              let labelNumber = numberFormatter.number(from: labelText)?.doubleValue,
+              labelNumber.isFinite
         else { return }
 
         calculationHistory.append(.number(labelNumber))
         calculationHistory.append(.operation(buttonOperation))
         resetLabelText()
+        awaitingOperand = true
+        startsNewNumber = false
     }
 
     @IBAction func clearButtonPressed() {
         calculationHistory.removeAll()
         resetLabelText()
+        awaitingOperand = false
+        startsNewNumber = false
     }
 
     @IBAction func calculateButtonPressed() {
-        guard let labelText = label.text,
-              let labelNumber = numberFormatter.number(from: labelText)?.doubleValue
-        else { return }
+        defer {
+            calculationHistory.removeAll()
+            awaitingOperand = false
+            startsNewNumber = true
+        }
 
-        calculationHistory.append(.number(labelNumber))
         do {
+            guard !awaitingOperand,
+                  let labelText = label.text,
+                  let labelNumber = numberFormatter.number(from: labelText)?.doubleValue,
+                  labelNumber.isFinite
+            else { throw CalculationError.invalidInput }
+            calculationHistory.append(.number(labelNumber))
             let result = try calculate()
+            guard result.isFinite else { throw CalculationError.resultOutOfRange }
             label.text = numberFormatter.string(from: NSNumber(value: result))
         } catch {
             label.text = "Ошибка"
         }
-        calculationHistory.removeAll()
     }
 
     func calculate() throws -> Double {
-        guard case .number(let firstNumber) = calculationHistory[0] else { return 0 }
+        guard case .number(let firstNumber)? = calculationHistory.first else { throw CalculationError.invalidInput }
         var currentResult = firstNumber
 
         for index in stride(from: 1, to: calculationHistory.count - 1, by: 2) {
             guard case .operation(let operation) = calculationHistory[index],
                   case .number(let number) = calculationHistory[index + 1]
-            else { break }
+            else { throw CalculationError.invalidInput }
 
             currentResult = try operation.calculate(currentResult, number)
         }
