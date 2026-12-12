@@ -44,7 +44,7 @@ class ViewController: UIViewController {
     private var awaitingOperand = false
     private var startsNewNumber = false
 
-    private var lastResult: String?
+    var calculations: [(expression: [CalculationHistoryItem], result: Double)] = []
 
     lazy var numberFormatter: NumberFormatter = {
         let numberFormatter = NumberFormatter()
@@ -126,7 +126,7 @@ class ViewController: UIViewController {
             let result = try calculate()
             guard result.isFinite else { throw CalculationError.resultOutOfRange }
             label.text = numberFormatter.string(from: NSNumber(value: result))
-            lastResult = label.text
+            calculations.append((expression: calculationHistory, result: result))
         } catch {
             label.text = "Ошибка"
         }
@@ -136,7 +136,7 @@ class ViewController: UIViewController {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         guard let history = storyboard.instantiateViewController(withIdentifier: "CalculationsListViewController") as? CalculationsListViewController
         else { return }
-        history.result = lastResult ?? "NoData"
+        history.calculations = calculations
         navigationController?.pushViewController(history, animated: true)
     }
 

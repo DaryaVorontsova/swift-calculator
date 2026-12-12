@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina5_9" orientation="portrait" appearance="light" />
+    <dependencies>
+        <deployment identifier="iOS" />
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506" />
+        <capability name="Safe area layout guides" minToolsVersion="9.0" />
+        <capability name="System colors in document resources" minToolsVersion="11.0" />
+    </dependencies>
+    <objects>
+        <placeholder id="F5E-D3-06A" placeholderIdentifier="IBFilesOwner" userLabel="File's Owner" />
+        <placeholder id="1D9-30-3A4" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" />
+        <tableViewCell id="77B-2D-FB0" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="HistoryTableViewCell" rowHeight="90" customClass="HistoryTableViewCell" customModule="TBankCalculator" customModuleProvider="target">
+            <rect key="frame" x="0" y="0" width="375" height="90" />
+            <tableViewCellContentView id="6DC-29-D84" key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="77B-2D-FB0">
+                <rect key="frame" x="0" y="0" width="375" height="90" />
+                <subviews>
+                    <label id="093-EB-65E" text="9.0" opaque="NO" userInteractionEnabled="NO" contentMode="left" translatesAutoresizingMaskIntoConstraints="NO">
+                        <fontDescription key="fontDescription" type="system" pointSize="20" />
+                    </label>
+                    <label id="549-16-0BE" text="3.0 + 6.0" opaque="NO" userInteractionEnabled="NO" contentMode="left" translatesAutoresizingMaskIntoConstraints="NO">
+                        <fontDescription key="fontDescription" type="system" pointSize="17" />
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint id="1F3-CA-8F0" firstItem="093-EB-65E" firstAttribute="leading" secondItem="6DC-29-D84" secondAttribute="leading" constant="15" />
+                    <constraint id="197-98-F80" firstItem="093-EB-65E" firstAttribute="trailing" secondItem="6DC-29-D84" secondAttribute="trailing" constant="-15" relation="lessThanOrEqual" />
+                    <constraint id="C31-00-5F3" firstItem="549-16-0BE" firstAttribute="leading" secondItem="6DC-29-D84" secondAttribute="leading" constant="15" />
+                    <constraint id="972-20-FB7" firstItem="549-16-0BE" firstAttribute="trailing" secondItem="6DC-29-D84" secondAttribute="trailing" constant="-15" relation="lessThanOrEqual" />
+                    <constraint id="2D4-6C-683" firstItem="093-EB-65E" firstAttribute="bottom" secondItem="6DC-29-D84" secondAttribute="centerY" constant="-15" />
+                    <constraint id="470-86-9E4" firstItem="549-16-0BE" firstAttribute="top" secondItem="6DC-29-D84" secondAttribute="centerY" constant="15" />
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet id="C58-FA-089" property="resultLabel" destination="093-EB-65E" />
+                <outlet id="95B-1C-27A" property="expressionLabel" destination="549-16-0BE" />
+            </connections>
+        </tableViewCell>
+    </objects>
+</document>

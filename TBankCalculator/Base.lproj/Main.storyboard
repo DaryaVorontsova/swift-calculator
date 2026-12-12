@@ -279,19 +279,21 @@
                         <rect key="frame" x="0" y="0" width="375" height="812" />
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" />
                         <subviews>
-                            <label id="064-7E-341" text="0" opaque="NO" userInteractionEnabled="NO" contentMode="left" translatesAutoresizingMaskIntoConstraints="NO" textAlignment="center">
-                                <fontDescription key="fontDescription" type="system" pointSize="30" />
-                            </label>
+                            <tableView id="D06-74-238" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="90" translatesAutoresizingMaskIntoConstraints="NO">
+                                <color key="backgroundColor" systemColor="systemGray5Color" />
+                            </tableView>
                         </subviews>
                         <viewLayoutGuide id="48A-14-B90" key="safeArea" />
                         <color key="backgroundColor" systemColor="systemGray5Color" />
                         <constraints>
-                            <constraint id="547-94-737" firstItem="064-7E-341" firstAttribute="centerX" secondItem="96F-F0-215" secondAttribute="centerX" />
-                            <constraint id="C95-43-66E" firstItem="064-7E-341" firstAttribute="centerY" secondItem="96F-F0-215" secondAttribute="centerY" />
+                            <constraint id="1C3-BD-D64" firstItem="D06-74-238" firstAttribute="leading" secondItem="96F-F0-215" secondAttribute="leading" />
+                            <constraint id="0B1-7E-301" firstItem="D06-74-238" firstAttribute="trailing" secondItem="96F-F0-215" secondAttribute="trailing" />
+                            <constraint id="BAA-07-74D" firstItem="D06-74-238" firstAttribute="top" secondItem="96F-F0-215" secondAttribute="top" />
+                            <constraint id="A11-B9-DB5" firstItem="D06-74-238" firstAttribute="bottom" secondItem="96F-F0-215" secondAttribute="bottom" />
                         </constraints>
                     </view>
                     <connections>
-                        <outlet id="D09-4A-0A4" property="calculationLabel" destination="064-7E-341" />
+                        <outlet id="FB7-99-525" property="tableView" destination="D06-74-238" />
                     </connections>
                     <navigationItem id="CE1-6F-4EF" key="navigationItem" title="Прошлые вычисления" />
                 </viewController>
