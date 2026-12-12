@@ -39,7 +39,7 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                 <state key="normal" title="=" />
                                 <connections>
-                                    <action id="317-D5-A27" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="317-D5-A27" selector="calculateButtonPressed" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
                             <button id="769-2C-3AD" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
@@ -75,7 +75,7 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                 <state key="normal" title="+" />
                                 <connections>
-                                    <action id="E69-B9-1DF" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="E69-B9-1DF" selector="operationButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
                             <button id="04E-FA-F08" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
@@ -111,7 +111,7 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                 <state key="normal" title="-" />
                                 <connections>
-                                    <action id="962-E4-AEE" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="962-E4-AEE" selector="operationButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
                             <button id="3BA-8D-02B" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
@@ -147,7 +147,7 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                 <state key="normal" title="x" />
                                 <connections>
-                                    <action id="449-07-E2C" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="449-07-E2C" selector="operationButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
                             <button id="913-A4-CB9" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
@@ -156,7 +156,7 @@
                                 <color key="tintColor" systemColor="systemBlueColor" />
                                 <state key="normal" title="C" />
                                 <connections>
-                                    <action id="674-0A-521" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="674-0A-521" selector="clearButtonPressed" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
                             <button id="895-47-9BF" opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" buttonType="system" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation">
@@ -165,9 +165,13 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                 <state key="normal" title="/" />
                                 <connections>
-                                    <action id="239-C5-D1C" selector="buttonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
+                                    <action id="239-C5-D1C" selector="operationButtonPressed:" destination="D2D-4A-592" eventType="touchUpInside" />
                                 </connections>
                             </button>
+                            <label id="DFB-B8-89C" text="123 123 123" opaque="NO" userInteractionEnabled="NO" contentMode="left" translatesAutoresizingMaskIntoConstraints="NO" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="30">
+                                <fontDescription key="fontDescription" type="system" pointSize="60" />
+                                <color key="textColor" systemColor="labelColor" />
+                            </label>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor" />
                         <viewLayoutGuide id="F07-4C-1DF" key="safeArea" />
@@ -240,8 +244,14 @@
                             <constraint id="811-47-12C" firstItem="895-47-9BF" firstAttribute="height" secondItem="F07-4C-1DF" secondAttribute="height" multiplier="0.13" />
                             <constraint id="378-F1-C7D" firstItem="895-47-9BF" firstAttribute="leading" secondItem="913-A4-CB9" secondAttribute="trailing" />
                             <constraint id="0A9-BD-72E" firstItem="895-47-9BF" firstAttribute="bottom" secondItem="3BA-8D-02B" secondAttribute="top" />
+                            <constraint id="685-DB-640" firstItem="DFB-B8-89C" firstAttribute="leading" secondItem="F07-4C-1DF" secondAttribute="leading" constant="20" />
+                            <constraint id="26C-DD-D89" firstItem="DFB-B8-89C" firstAttribute="trailing" secondItem="F07-4C-1DF" secondAttribute="trailing" constant="-20" />
+                            <constraint id="3EC-9D-38D" firstItem="895-47-9BF" firstAttribute="top" secondItem="DFB-B8-89C" secondAttribute="bottom" constant="20" />
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet id="49C-52-90A" property="label" destination="DFB-B8-89C" />
+                    </connections>
                 </viewController>
                 <placeholder id="B63-F0-720" placeholderIdentifier="IBFirstResponder" userLabel="First Responder" sceneMemberID="firstResponder" />
             </objects>
